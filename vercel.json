@@ -1,0 +1,27 @@
+{
+  "rewrites": [
+    {
+      "source": "/tools",
+      "destination": "/tools/index.html"
+    },
+    {
+      "source": "/gallery",
+      "destination": "/gallery/index.html"
+    },
+    {
+      "source": "/blog",
+      "destination": "/blog/index.html"
+    },
+    {
+      "source": "/blog/:slug",
+      "destination": "/blog/:slug/index.html"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/writing",
+      "destination": "/blog",
+      "permanent": true
+    }
+  ]
+}

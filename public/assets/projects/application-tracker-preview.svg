@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720">
+  <rect width="1200" height="720" fill="#f5f5f1"/>
+  <rect x="0" y="0" width="1200" height="58" fill="#171717"/>
+  <rect x="0" y="58" width="215" height="662" fill="#ecece7"/>
+  <g fill="#777" font-family="Arial, sans-serif" font-size="18">
+    <text x="28" y="38" fill="#fff" font-size="20">APPLYTRACK</text>
+    <text x="30" y="105">Dashboard</text><text x="30" y="145">Applications</text><text x="30" y="185">Profile</text><text x="30" y="225">AI Tools</text>
+  </g>
+  <text x="250" y="112" fill="#171717" font-family="Georgia, serif" font-size="42">Applications</text>
+  <text x="250" y="145" fill="#888" font-family="Arial, sans-serif" font-size="16">Track the jobs you actually care about.</text>
+  <rect x="250" y="185" width="900" height="82" rx="4" fill="#fff" stroke="#ddd"/>
+  <rect x="272" y="208" width="9" height="36" fill="#171717"/><text x="298" y="225" fill="#171717" font-family="Arial, sans-serif" font-size="20">Acme Technologies</text><text x="298" y="248" fill="#888" font-family="Arial, sans-serif" font-size="13">Backend Engineering Intern</text><text x="1050" y="230" fill="#171717" font-family="Arial, sans-serif" font-size="14">INTERVIEW</text>
+  <rect x="250" y="285" width="900" height="82" rx="4" fill="#fff" stroke="#ddd"/><rect x="272" y="308" width="9" height="36" fill="#777"/><text x="298" y="325" fill="#171717" font-family="Arial, sans-serif" font-size="20">DataWorks</text><text x="298" y="348" fill="#888" font-family="Arial, sans-serif" font-size="13">Data Engineering OJT</text><text x="1050" y="330" fill="#171717" font-family="Arial, sans-serif" font-size="14">APPLIED</text>
+  <rect x="250" y="385" width="430" height="220" rx="4" fill="#fff" stroke="#ddd"/><text x="275" y="425" fill="#888" font-family="Arial, sans-serif" font-size="14">THIS WEEK</text><text x="275" y="485" fill="#171717" font-family="Georgia, serif" font-size="56">12</text><text x="275" y="515" fill="#888" font-family="Arial, sans-serif" font-size="14">applications tracked</text>
+  <rect x="705" y="385" width="445" height="220" rx="4" fill="#171717"/><text x="730" y="425" fill="#aaa" font-family="Arial, sans-serif" font-size="14">AI WORKSPACE</text><text x="730" y="480" fill="#fff" font-family="Georgia, serif" font-size="30">Resume → profile →</text><text x="730" y="518" fill="#fff" font-family="Georgia, serif" font-size="30">cover letter</text>
+</svg>
