@@ -170,6 +170,152 @@ const posts = [
     ],
     takeaway:
       'The final year is where lessons stop feeling separate and start becoming part of real work and real direction.'
+  },
+  {
+    slug: 'ojt-first-weeks',
+    number: '05',
+    chapter: 'OJT · Weeks 1–4',
+    category: 'ojt',
+    title: 'Learning the workplace',
+    excerpt:
+      'The first few weeks of OJT felt like stepping into a more practical version of everything I had been learning in school.',
+    tags: ['Orientation', 'Hardware', 'Troubleshooting'],
+    coverImage: {
+      src: '/assets/blog/ojt-group-photo.jpg',
+      alt: 'Group photo during on-the-job training.',
+      caption:
+        'A snapshot from my OJT days. Beyond the technical work, this part of the journey also came with people, routines, and memories that made the experience feel real.'
+    },
+    sections: [
+      {
+        heading: 'Getting used to the environment',
+        paragraphs: [
+          'My OJT at Digital Automated Systems Inc. began with orientation, familiarization, and learning how an actual workplace moves from day to day. During the first two weeks, I got introduced to the company profile, workplace procedures, tools, team structure, system environment, and cybersecurity rules. It may sound simple, but those first steps mattered because they gave me a better idea of how technical work fits into a real organization.',
+          'I also helped organize digital and printed documents and spent time becoming more familiar with computers, monitors, and printers. Basic printer maintenance and ink refilling were part of the experience too. It might not sound glamorous, but that was exactly the point: OJT started teaching me that practical IT work often lives in the details people overlook.'
+        ]
+      },
+      {
+        heading: 'Moving from observation to actual support work',
+        paragraphs: [
+          'By weeks three and four, I started doing more support-related tasks. I helped identify issues in programs used by the company, assisted with troubleshooting PCs, and documented the steps involved in solving certain problems. It felt like the beginning of shifting from just learning how things work to actively helping keep things working.',
+          'What stood out to me most was how important it is to be methodical. In school, it is easy to think of troubleshooting as just “find the bug and fix it.” In actual work, you need to observe, narrow down the cause, test carefully, and make sure your actions do not create new problems. That mindset became one of the most useful parts of the experience.'
+        ]
+      },
+      {
+        heading: 'My takeaway from the first month',
+        paragraphs: [
+          'The first weeks of OJT reminded me that technical skill is only one part of the job. Communication, patience, proper documentation, and professionalism matter just as much. It also made me appreciate how many little tasks are involved in keeping day-to-day operations smooth.',
+          'In a more personal sense, the first month made me feel like I was finally stepping into a more realistic version of the field I had been studying for years. It was a nice feeling, even if it also came with the usual “don’t mess this up” energy.'
+        ]
+      }
+    ],
+    takeaway:
+      'Professional growth starts with learning how to observe carefully, support responsibly, and treat even small tasks seriously.'
+  },
+  {
+    slug: 'ojt-data-documentation',
+    number: '06',
+    chapter: 'OJT · Weeks 5–8',
+    category: 'ojt',
+    title: 'Keeping information organized',
+    excerpt:
+      'This stage of OJT made me appreciate how much value there is in good records, clear documentation, and careful data handling.',
+    tags: ['Databases', 'Inventory', 'Documentation'],
+    sections: [
+      {
+        heading: 'Working with records and data',
+        paragraphs: [
+          'During weeks five and six, I helped maintain the company database for employee IDs and assisted with tasks involving data entry, queries, backups, and ICT inventory records. This part of the training felt especially relevant to me because it connected directly to things I had learned in school about information systems and data management.',
+          'What I started noticing more clearly was how important accuracy is. A small mistake in a record can turn into a much bigger problem later, especially if other people rely on that information. Handling data in a real setting made the responsibility feel more concrete. It was no longer just an exercise or sample table inside a classroom activity.'
+        ]
+      },
+      {
+        heading: 'Learning through documentation',
+        paragraphs: [
+          'In weeks seven and eight, the work shifted more toward requirements gathering and documenting the applications installed and used by the company. This showed me that understanding a system is not only about using it. Sometimes the bigger challenge is explaining it clearly enough that another person can understand its purpose, scope, and role in the workflow.',
+          'Documentation taught me patience in a different way. It forced me to slow down, pay attention, and organize information logically. I also realized that good documentation is one of those things people only fully appreciate when it is missing.'
+        ]
+      },
+      {
+        heading: 'Why this phase mattered to me',
+        paragraphs: [
+          'This part of my OJT matched my interests well because it reinforced how important reliable data and organized systems are. It made me think more seriously about backend and data-related work, especially the parts people do not always see but absolutely rely on.',
+          'Personally, it also reminded me that being useful in tech does not always mean doing flashy things. Sometimes it means helping information stay accurate, accessible, and understandable. That is quieter work, but it matters a lot.'
+        ]
+      }
+    ],
+    takeaway:
+      'Organized information is a form of support. When data and documentation are reliable, the whole system becomes easier to trust.'
+  },
+  {
+    slug: 'ojt-troubleshooting',
+    number: '07',
+    chapter: 'OJT · Weeks 9–12',
+    category: 'ojt',
+    title: 'Finding the root cause',
+    excerpt:
+      'The later weeks of OJT were the most hands-on for me, and they taught me how important it is to verify a fix instead of stopping at the first sign of success.',
+    tags: ['Technical support', 'Maintenance', 'Testing'],
+    sections: [
+      {
+        heading: 'Hands-on technical support',
+        paragraphs: [
+          'During weeks nine and ten, I worked on several technical support tasks, including Canon G1010 printer maintenance, ink refilling, printhead replacement, and counter resets. I also helped install signal boosters and troubleshoot system units and monitors. This phase felt more active and more hands-on, which made it both challenging and satisfying.',
+          'I learned that similar symptoms can come from completely different causes. A device might look like it has one obvious issue, but the actual reason can be somewhere else entirely. That made me appreciate the value of checking carefully before jumping to conclusions or replacing parts too quickly.'
+        ]
+      },
+      {
+        heading: 'Software troubleshooting and verification',
+        paragraphs: [
+          'In weeks eleven and twelve, I helped troubleshoot documentation software used by the company. That involved identifying the cause of malfunctions, updating dependencies, and testing the features afterward. This part of the experience reminded me that software fixes need confirmation. Just because one visible error is gone does not automatically mean the whole system is okay.',
+          'Testing after a fix gave me a better appreciation for validation. You have to make sure the original issue is resolved and that nothing else was accidentally affected along the way. It sounds obvious, but actually doing it builds a different kind of discipline.'
+        ]
+      },
+      {
+        heading: 'What I carried from this stage',
+        paragraphs: [
+          'These later OJT weeks tied together hardware support, software troubleshooting, and documentation in a way that made the work feel complete. The tools and situations changed, but the basic reasoning stayed the same: observe the issue, narrow down the cause, make the fix, and verify the result.',
+          'I think that mindset is one of the most useful things I got from OJT. It is not just for support work. It is also helpful in development, debugging, and problem solving in general.'
+        ]
+      }
+    ],
+    takeaway:
+      'Do not stop at the first fix that seems to work. The real goal is confidence that the problem is actually solved.'
+  },
+  {
+    slug: 'final-reflection',
+    number: '08',
+    chapter: 'Final reflection',
+    category: 'reflection',
+    title: 'Still learning, still building',
+    excerpt:
+      'Looking back, my Computer Science journey has been a mix of struggle, growth, interruptions, small wins, and the gradual feeling that I am finding my direction.',
+    tags: ['Reflection', 'Career', 'Growth'],
+    sections: [
+      {
+        heading: 'Looking back at the whole journey',
+        paragraphs: [
+          'When I look back on my years as a Computer Science student, I do not just remember subjects and projects. I remember the feeling of learning how to think differently. I remember first-year confusion, second-year growth, third-year perspective, and fourth-year pressure with a clearer sense of direction. Each stage had its own struggles, but each one also added something important to the way I now approach technology and problem solving.',
+          'The journey was not perfectly smooth, and I think that is part of what makes it real. There were moments of frustration, moments of progress, and moments where life itself interrupted the plan. But even the difficult parts ended up contributing something valuable to how I think and who I am becoming.'
+        ]
+      },
+      {
+        heading: 'What school and OJT both taught me',
+        paragraphs: [
+          'Academic work taught me the theories, structures, and technical foundations. OJT showed me the practical side: the importance of reliability, communication, documentation, and careful support work. Together, they gave me a more complete picture of what working in tech can actually look like.',
+          'I also learned that not every important lesson comes from a big project. Sometimes it comes from debugging one small issue, documenting a process clearly, or simply being patient enough to solve a problem properly. Those quieter lessons are the ones I think I will carry longest.'
+        ]
+      },
+      {
+        heading: 'Where I want to go next',
+        paragraphs: [
+          'Right now, I feel especially drawn to data engineering, backend development, and cloud computing. I like the idea of building systems that are reliable, organized, and useful even when the work is happening behind the scenes. The more I learn, the more I realize that I enjoy the side of tech that makes everything else run more smoothly.',
+          'This blog is a record of where I have been so far, but it is also a reminder that I am still in progress. I am still learning, still building, and still figuring out what kind of work I want to keep growing into. For now, I am grateful that this journey, even with its detours and stress, has given me both direction and stories worth writing down.'
+        ]
+      }
+    ],
+    takeaway:
+      'Growth is not always loud. Sometimes it is just the quiet accumulation of lessons that slowly shape your direction.'
   }
 ];
 
@@ -177,7 +323,7 @@ export default posts;
 
 // Shared route metadata is used by the app and static page generator.
 export const blogRoutes = [
-  ['blog', 'Blog — My Computer Science Journey', 'A student journal covering four years of Computer Science.'],
+  ['blog', 'Blog — My Computer Science Journey', 'A student journal covering four years of Computer Science, on-the-job training and reflection.'],
   ['blog/about', 'About the Blog', 'About Raymond Canela, a Computer Science student, and the purpose of this student journal.'],
   ['blog/contact', 'Blog Contact', 'Contact Raymond Canela about his Computer Science journey, projects and professional interests.'],
   ...posts.map(post => ['blog/' + post.slug, post.title, post.excerpt]),
