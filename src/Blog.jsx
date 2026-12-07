@@ -2,6 +2,8 @@ import React, { useEffect, useState } from 'react';
 import CONFIG from './data/config';
 import posts, { getVisiblePosts } from './data/blog';
 import './blog.css';
+import EntryEffect from './components/blog/EntryEffect';
+import './blog-effects.css';
 
 const groups = [
   {
@@ -76,9 +78,19 @@ function BlogHeader({ path, dark, toggleTheme }) {
           type="button"
           onClick={toggleTheme}
           aria-label={`Switch to ${dark ? 'light' : 'dark'} mode`}
+          data-dark={dark}
         >
-          <span aria-hidden="true">{dark ? '☼' : '◐'}</span>
-          {dark ? 'Light' : 'Dark'}
+          <span className="blog-theme-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+              {dark ? (
+                <><circle cx="12" cy="12" r="4" /><path d="M12 2V4M12 20V22M2 12H4M20 12H22M5 5L6.5 6.5M17.5 17.5L19 19M5 19L6.5 17.5M17.5 6.5L19 5" /></>
+              ) : (
+                <path d="M20.8 14.1A9 9 0 0 1 9.9 3.2 9 9 0 1 0 20.8 14.1Z" />
+              )}
+            </svg>
+          </span>
+          <span className="blog-theme-label">{dark ? 'Light' : 'Dark'}</span>
+          <span className="blog-theme-track" aria-hidden="true"><span /></span>
         </button>
       </div>
     </header>
@@ -132,6 +144,8 @@ function PostCard({ post }) {
           <span>{post.number} / {post.chapter}</span>
           <span aria-hidden="true">↗</span>
         </div>
+
+        <EntryEffect slug={post.slug} />
 
         <h3>{post.title}</h3>
         <p>{post.excerpt}</p>

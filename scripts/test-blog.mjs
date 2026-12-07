@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import posts, { blogRoutes, getVisiblePosts } from '../src/data/blog.js';
+import { entryEffects } from '../src/data/entryEffects.js';
 
 // Verify the teacher's required article counts and unique, sequential slugs.
 assert.equal(posts.length, 8);
@@ -18,6 +19,10 @@ posts.forEach((post, index) => {
 });
 assert.equal(blogRoutes.length, 11);
 assert.equal(new Set(blogRoutes.map(([route]) => route)).size, blogRoutes.length);
+
+// Every article should have its own distinct decorative card scene.
+assert.deepEqual(Object.keys(entryEffects).sort(), posts.map(post => post.slug).sort());
+assert.equal(new Set(Object.values(entryEffects).map(effect => effect.type)).size, posts.length);
 
 // Exercise the same filter function used by the journal archive.
 assert.equal(getVisiblePosts('all', '').length, 8);
@@ -47,4 +52,4 @@ try {
 } finally {
   await rm(temp, { recursive: true, force: true });
 }
-console.log('Passed: article counts, numbering, filters, route files, and sitemap generation.');
+console.log('Passed: article counts, numbering, entry effect mappings, filters, route files, and sitemap generation.');

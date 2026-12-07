@@ -1,0 +1,229 @@
+/* Blog-only theme switch and retro entry previews. No global layout changes. */
+.blog-shell .blog-theme {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  gap: 8px;
+  min-height: 38px;
+  padding: 4px 8px 4px 5px;
+  margin-block: 5px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: var(--paper);
+  color: var(--ink);
+  font: 11px/1 var(--blog-mono);
+  white-space: nowrap;
+  transition: border-color .18s, background .18s;
+}
+
+.blog-shell .blog-theme:hover {
+  background: var(--soft);
+  border-color: var(--muted);
+}
+
+.blog-shell .blog-theme .blog-theme-icon {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--soft);
+}
+
+.blog-theme-icon svg { width: 15px; height: 15px; }
+.blog-shell .blog-theme .blog-theme-label { font: inherit; }
+
+.blog-shell .blog-theme .blog-theme-track {
+  display: flex;
+  align-items: center;
+  width: 24px;
+  height: 14px;
+  padding: 2px;
+  border: 1px solid var(--muted);
+  border-radius: 20px;
+  background: var(--soft);
+}
+
+.blog-theme-track > span {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ink);
+  transition: transform .2s ease;
+}
+
+.blog-theme[data-dark=true] .blog-theme-track > span { transform: translateX(10px); }
+
+/* The effect lives in its own fixed-size preview. It never overlaps text. */
+.blog-entry-effect {
+  --scene-color: #426c56;
+  --scene-active: var(--blog-muted);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+  min-height: 82px;
+  padding: 8px 10px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: radial-gradient(var(--line) .65px, transparent .65px) 0 0 / 8px 8px, var(--bg);
+  color: var(--blog-muted);
+  transition: border-color .2s ease, background-color .2s ease;
+  pointer-events: none;
+}
+
+.effect-code { --scene-color: #3e805b; }
+.effect-editor { --scene-color: #b06070; }
+.effect-systems { --scene-color: #467db5; }
+.effect-schedule { --scene-color: #8b65b6; }
+.effect-boot { --scene-color: #a57526; }
+.effect-database { --scene-color: #25847d; }
+.effect-diagnostic { --scene-color: #b45b39; }
+.effect-journey { --scene-color: #987826; }
+
+:root[data-theme=dark] .effect-code { --scene-color: #8bdb9e; }
+:root[data-theme=dark] .effect-editor { --scene-color: #ee99ae; }
+:root[data-theme=dark] .effect-systems { --scene-color: #91bcef; }
+:root[data-theme=dark] .effect-schedule { --scene-color: #c4a4f4; }
+:root[data-theme=dark] .effect-boot { --scene-color: #e4c174; }
+:root[data-theme=dark] .effect-database { --scene-color: #7ad7cb; }
+:root[data-theme=dark] .effect-diagnostic { --scene-color: #f0ae8a; }
+:root[data-theme=dark] .effect-journey { --scene-color: #e9cb77; }
+
+.blog-effect-label {
+  display: grid;
+  gap: 7px;
+  flex: 0 1 106px;
+  font: 9px/1.45 var(--blog-mono);
+  letter-spacing: .04em;
+  overflow-wrap: normal;
+}
+
+.blog-effect-status { display: flex; align-items: center; gap: 5px; font-size: 8px; }
+.blog-effect-status i { width: 5px; height: 5px; background: currentColor; display: inline-block; flex: none; }
+.blog-effect-active { display: none; }
+.blog-effect-scene { display: block; flex: 0 1 250px; width: 100%; min-width: 0; height: 64px; overflow: hidden; }
+.blog-effect-scene text { font: 8px var(--blog-mono); fill: currentColor; }
+.blog-effect-scene .scene-frame { fill: var(--paper); stroke: currentColor; stroke-width: 1; }
+.blog-effect-scene .scene-line { fill: none; stroke: currentColor; }
+.blog-effect-scene .scene-accent { fill: var(--scene-active); }
+.blog-effect-scene .scene-line.scene-accent { fill: none; stroke: var(--scene-active); }
+.blog-effect-scene text.scene-accent { fill: var(--scene-active); }
+.scene-swatch-0 { fill: var(--scene-active); }
+.scene-swatch-1 { fill: var(--scene-active); opacity: .65; }
+.scene-swatch-2 { fill: var(--scene-active); opacity: .3; }
+.scene-data-packet, .scene-boot-block, .scene-task-bar { opacity: .58; }
+
+/* Hover is only enabled for hover-capable input. Keyboard focus works too. */
+.blog-card-link:focus-visible .blog-entry-effect {
+  --scene-active: var(--scene-color);
+  border-color: var(--scene-color);
+  background-color: color-mix(in srgb, var(--scene-color) 6%, var(--bg));
+}
+.blog-card-link:focus-visible .blog-effect-status { color: var(--scene-color); }
+.blog-card-link:focus-visible .blog-effect-idle { display: none; }
+.blog-card-link:focus-visible .blog-effect-active { display: inline; }
+
+@media (hover: hover) and (pointer: fine) {
+  .blog-card-link:hover .blog-entry-effect {
+    --scene-active: var(--scene-color);
+    border-color: var(--scene-color);
+    background-color: color-mix(in srgb, var(--scene-color) 6%, var(--bg));
+  }
+  .blog-card-link:hover .blog-effect-status { color: var(--scene-color); }
+  .blog-card-link:hover .blog-effect-idle { display: none; }
+  .blog-card-link:hover .blog-effect-active { display: inline; }
+}
+
+/* Each scene has a separate finite animation. No card or page movement. */
+@media (prefers-reduced-motion: no-preference) {
+  .blog-card-link:focus-visible .scene-code-typing { animation: entry-type 1.6s steps(20,end) both; }
+  .blog-card-link:focus-visible .scene-cursor { animation: entry-cursor 1.4s 1.4s both; }
+  .blog-card-link:focus-visible .scene-editor-selection { animation: entry-selection 1.7s linear 2; }
+  .blog-card-link:focus-visible .scene-editor-pointer { animation: entry-editor-pointer 1.6s steps(12,end) both; }
+  .blog-card-link:focus-visible .scene-editor-land { animation: entry-color 1.6s both; }
+  .blog-card-link:focus-visible .scene-map-flow { animation: entry-flow 1.5s linear 2; }
+  .blog-card-link:focus-visible .scene-task-bar { animation: entry-schedule 1.2s steps(10,end) both; }
+  .blog-card-link:focus-visible .scene-task-two { animation-delay: .2s; }
+  .blog-card-link:focus-visible .scene-task-three { animation-delay: .4s; }
+  .blog-card-link:focus-visible .scene-schedule-marker { animation: entry-timeline 2s steps(12,end) both; }
+  .blog-card-link:focus-visible .scene-boot-screen { animation: entry-boot-screen 1.5s both; }
+  .blog-card-link:focus-visible .scene-power { animation: entry-power 1.4s both; }
+  .blog-card-link:focus-visible .scene-boot-block { animation: entry-power .5s calc(var(--step) * .13s) both; }
+  .blog-card-link:focus-visible .scene-data-packet { animation: entry-data 1.3s calc(var(--step) * .2s) steps(10,end) both; }
+  .blog-card-link:focus-visible .scene-data-row { animation: entry-power .55s calc(.8s + var(--step) * .25s) both; }
+  .blog-card-link:focus-visible .scene-scan { animation: entry-scan 1.7s steps(18,end) both; }
+  .blog-card-link:focus-visible .scene-check { animation: entry-power .45s calc(.4s + var(--step) * .45s) both; }
+  .blog-card-link:focus-visible .scene-journey-trail { animation: entry-trail 2s steps(24,end) both; }
+  .blog-card-link:focus-visible .scene-journey-node { animation: entry-power .55s calc(var(--step) * .3s) both; }
+  .blog-card-link:focus-visible .scene-star { animation: entry-star 1s 1.6s both; }
+
+  @media (hover: hover) and (pointer: fine) {
+    .blog-card-link:hover .scene-code-typing { animation: entry-type 1.6s steps(20,end) both; }
+    .blog-card-link:hover .scene-cursor { animation: entry-cursor 1.4s 1.4s both; }
+    .blog-card-link:hover .scene-editor-selection { animation: entry-selection 1.7s linear 2; }
+    .blog-card-link:hover .scene-editor-pointer { animation: entry-editor-pointer 1.6s steps(12,end) both; }
+    .blog-card-link:hover .scene-editor-land { animation: entry-color 1.6s both; }
+    .blog-card-link:hover .scene-map-flow { animation: entry-flow 1.5s linear 2; }
+    .blog-card-link:hover .scene-task-bar { animation: entry-schedule 1.2s steps(10,end) both; }
+    .blog-card-link:hover .scene-task-two { animation-delay: .2s; }
+    .blog-card-link:hover .scene-task-three { animation-delay: .4s; }
+    .blog-card-link:hover .scene-schedule-marker { animation: entry-timeline 2s steps(12,end) both; }
+    .blog-card-link:hover .scene-boot-screen { animation: entry-boot-screen 1.5s both; }
+    .blog-card-link:hover .scene-power { animation: entry-power 1.4s both; }
+    .blog-card-link:hover .scene-boot-block { animation: entry-power .5s calc(var(--step) * .13s) both; }
+    .blog-card-link:hover .scene-data-packet { animation: entry-data 1.3s calc(var(--step) * .2s) steps(10,end) both; }
+    .blog-card-link:hover .scene-data-row { animation: entry-power .55s calc(.8s + var(--step) * .25s) both; }
+    .blog-card-link:hover .scene-scan { animation: entry-scan 1.7s steps(18,end) both; }
+    .blog-card-link:hover .scene-check { animation: entry-power .45s calc(.4s + var(--step) * .45s) both; }
+    .blog-card-link:hover .scene-journey-trail { animation: entry-trail 2s steps(24,end) both; }
+    .blog-card-link:hover .scene-journey-node { animation: entry-power .55s calc(var(--step) * .3s) both; }
+    .blog-card-link:hover .scene-star { animation: entry-star 1s 1.6s both; }
+  }
+}
+
+/* Pixel-like timing is intentional; the actual article text is never animated. */
+@keyframes entry-type { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes entry-cursor { 0%, 100% { opacity: .3; } 45% { opacity: 1; } }
+@keyframes entry-selection { to { stroke-dashoffset: -24; } }
+@keyframes entry-editor-pointer { from { transform: translate(0, 0); } to { transform: translate(-65px, 8px); } }
+@keyframes entry-color { 0% { opacity: .28; } 100% { opacity: .85; } }
+@keyframes entry-flow { to { stroke-dashoffset: -39; } }
+@keyframes entry-schedule { from { transform: scaleX(.08); opacity: .35; } to { transform: scaleX(1); opacity: .9; } }
+.scene-task-bar { transform-box: fill-box; transform-origin: left center; }
+@keyframes entry-timeline { from { transform: translateX(-70px); } to { transform: translateX(95px); } }
+@keyframes entry-boot-screen { 0% { opacity: .08; } 100% { opacity: .32; } }
+@keyframes entry-power { from { opacity: .16; } to { opacity: 1; } }
+@keyframes entry-data { from { transform: translateX(-10px); opacity: .2; } 70% { opacity: 1; } to { transform: translateX(25px); opacity: .65; } }
+@keyframes entry-scan { from { transform: translateX(0); } to { transform: translateX(132px); } }
+@keyframes entry-trail { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+.scene-star { transform-box: fill-box; transform-origin: center; }
+@keyframes entry-star { 0% { transform: scale(.5); opacity: .4; } 55% { transform: scale(1.25); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
+
+@media (max-width: 520px) {
+  .blog-entry-effect { min-height: 76px; padding: 7px 8px; gap: 5px; }
+  .blog-effect-label { flex-basis: 84px; font-size: 8px; }
+  .blog-effect-scene { height: 58px; }
+  .blog-shell .blog-theme { gap: 5px; padding-right: 7px; }
+  .blog-shell .blog-theme .blog-theme-track { display: none; }
+  .blog-shell .blog-nav-row nav { gap: clamp(9px, 3vw, 17px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blog-shell .blog-entry-effect,
+  .blog-shell .blog-entry-effect *,
+  .blog-shell .blog-theme,
+  .blog-shell .blog-theme * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* The editor preview adds a few color channels without recoloring the card. */
+.effect-editor .scene-editor-land { fill: var(--scene-active); }
+.effect-editor .scene-editor-sun { fill: color-mix(in srgb, var(--scene-active) 55%, var(--ink)); }
+.effect-editor .scene-swatch-1 { fill: color-mix(in srgb, var(--scene-active) 65%, var(--ink)); }
+.effect-editor .scene-swatch-2 { fill: color-mix(in srgb, var(--scene-active) 65%, var(--paper)); }
